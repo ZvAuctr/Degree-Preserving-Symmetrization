@@ -1,0 +1,1 @@
+These are source snapshots from the interrupted formalization effort. None has a successful whole-file build and axiom audit in the phase-five archive. Declarations written here are proposed formalizations. Consult the verification report before citing any claim.

@@ -1,0 +1,4 @@
+Triangle and extra vertex: 2048 restricted instances.
+Only the exterior diagonal editable, optimal distance: {None: 16, 6: 112}
+Two triangles, all diagonals frozen, distance histogram: {8: 9, 12: 6}
+One triangle, growing penalty, row-sum oracle n=5..8: [8, 10, 12, 14]

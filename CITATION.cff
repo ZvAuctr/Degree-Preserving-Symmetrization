@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: Please cite the corresponding manuscript if you wish to acknowledge this
+  work.
+title: Degree-Preserving-Symmetrization
+type: software
+repository-code: 'https://github.com/ZvAuctr/Degree-Preserving-Symmetrization'
+authors:
+- name: Anonymous contributors
+preferred-citation:
+  type: unpublished
+  authors:
+  - name: Anonymous contributors
+  title: 'Constrained Degree-Preserving Symmetrization of Binary Matrices: Exact Edit Distances and Linear Repair Costs'
+  year: 2026
+  filename: paper/manuscript.pdf
+  url: 'https://github.com/ZvAuctr/Degree-Preserving-Symmetrization/blob/main/paper/manuscript.pdf'
+  notes: AI-assisted research manuscript.

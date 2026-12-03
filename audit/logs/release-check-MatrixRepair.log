@@ -1,0 +1,16 @@
+Lean 4.33.1; exit 1
+MatrixRepair.lean:43:52: error(lean.unknownIdentifier): Unknown identifier `h`
+MatrixRepair.lean:89:101: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  a ≥ 0
+  a - c ≤ -1
+  a + b - c ≥ 0
+where
+ a := ↑(List.countP (arc A v) (List.finRange n))
+ b := ↑(List.countP (fun i => A i v) (List.finRange n))
+ c := ↑(List.countP (fun i => arc A i v) (List.finRange n))
+'MatrixRepair.minDistance_eq_some_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'MatrixRepair.minDistance_eq_none_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'MatrixRepair.three_arcs_triangle' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

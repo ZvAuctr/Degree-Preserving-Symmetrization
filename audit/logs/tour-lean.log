@@ -1,0 +1,5 @@
+'MatrixTour.disagreement_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixTour.incidence_eq_endpoints' depends on axioms: [propext, Quot.sound]
+'MatrixTour.closed_incidence' depends on axioms: [propext, Quot.sound]
+'MatrixTour.even_closed_incidence' depends on axioms: [propext, Quot.sound]
+'MatrixTour.odd_closed_compensation' depends on axioms: [propext, Quot.sound]

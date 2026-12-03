@@ -1,0 +1,457 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Sans}
+  \setmonofont[]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=23mm]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Constrained Degree-Preserving Symmetrization of Binary
+Matrices: Exact Edit Distances and Linear Repair
+Costs}\label{constrained-degree-preserving-symmetrization-of-binary-matrices-exact-edit-distances-and-linear-repair-costs}
+
+Research draft, 2 December 2026.
+
+\subsection{Abstract}\label{abstract}
+
+Let a binary square matrix have equal corresponding row and column sums.
+Write e for the number of asymmetric unordered pairs and q for the
+number of odd-edge components of their graph. We give a construction at
+distance e+q preserving all row sums. We characterize every minimizer by
+pairings and singleton roots among the odd components. If only the
+diagonal positions S can be edited, the same optimum is attainable
+exactly when q is even or S intersects an odd component. In particular
+with a completely frozen diagonal, feasibility is equivalent to even q.
+In the remaining case a single alternating trail gives an exact
+expression for the additional distance or characterizes infeasibility by
+absence of such a trail. For each n≥5 we construct an n-by-n matrix with
+just three disagreement edges whose minimum changes from 4 to 2n−2 when
+only one diagonal remains editable.
+
+We further prove that for every n≥3, including orders three and four,
+2n−2 is the exact worst finite distance under these triangle and
+diagonal constraints and give a quadratic-time algorithm for a specified
+input.
+
+\subsection{Background and
+conventions}\label{background-and-conventions}
+
+The row lengths of a partition can also serve as the prescribed sizes of
+vertical sections of its Young diagram, with at most one square per row
+in a section. Labeling the sections gives a binary matrix with both
+margins equal to the prescribed vector; any such matrix assigns squares
+by bijections within each row. Simple undirected graphs with half-loops
+correspond to symmetric such matrices. Cairns and Mendan already proved
+existence of symmetric realizations of a bipartite degree sequence
+(d,d). We ask how close such a realization can be to a \emph{specified
+labeled matrix}. See \href{https://oeis.org/A321728}{OEIS A321728} and
+\href{https://arxiv.org/abs/1303.2145}{Cairns--Mendan}.
+
+Let V be a finite set, possibly empty. Matrices have entries in \{0,1\}.
+Distance counts ordered entries, so flipping a previously equal
+off-diagonal pair costs two. A diagonal entry contributes one to its
+row. Throughout, A has identical corresponding margins. The disagreement
+graph H is simple, with uv an edge when the off-diagonal entries differ.
+The components include isolated vertices. Write e(C) for their edge
+counts, e for their sum and q for the number of odd e(C).
+
+\subsection{Unrestricted optimum and equality
+structure}\label{unrestricted-optimum-and-equality-structure}
+
+\textbf{Theorem 1.} The minimum is e+q. In every minimizer each even
+component contributes no edits beyond its disagreement edges. The odd
+components partition into singletons and pairs. At a singleton exactly
+one diagonal is flipped. Between the two members of a pair exactly one
+originally equal off-diagonal pair is flipped. There are no other
+changes to originally equal entries. Conversely every such partition,
+every choice of singleton roots and every choice of cross-edge endpoints
+can be realized at the optimum.
+
+\textbf{Proof.} Orient each disagreement edge toward the endpoint whose
+row entry on this edge is 0. A vertex sends out exactly as many edges as
+it receives because common 1 entries cancel in its margin difference.
+Its original row contribution from H therefore equals half its degree.
+In the rows belonging to C exactly e(C) edits come from H in any
+symmetric solution, one per edge. The total number of edits in those
+rows is even because the row sums are unchanged. It follows that the
+extra edits in these rows are at least e(C) mod 2. This counts edits to
+columns \emph{anywhere}, including columns outside C. Equality forces
+zero extras for an even component and exactly one for each odd
+component. An internal equal off-diagonal pair would contribute two to
+one component; a cross-pair contributes one to each of two components.
+This gives precisely the claimed partition and excludes all other edit
+patterns.
+
+For sufficiency use a closed trail traversing every edge once in each
+nonisolated component. For completeness it exists because one can follow
+unused edges until returning to the start (parity prevents stopping
+elsewhere), then splice further closed trails at visited vertices
+incident to unused edges. Connectedness supplies such a vertex until all
+edges are used. Start at any specified endpoint. Make the two entries of
+a selected edge both 1 and those of an unselected edge both 0,
+alternating these choices along the trail. Each passage at a vertex
+pairs one selected with one unselected edge. On an even-length trail
+this includes the join at the start. On an odd-length trail the first
+and last edges have the same choice. Starting with 1 or 0 at a specified
+root yields half its degree plus one or minus one respectively, with all
+other vertices balanced. Repeated visits to the root inside the walk
+pair as usual. These signs are available independently in each odd
+component.
+
+Flip the designated singleton diagonal or cross-pair. If its previous
+bit was b, the external row change at each affected root is 1−2b. Start
+its odd trail with bit b, producing the compensating change 2b−1. In the
+paired case the two roots need the same compensation, which the two
+independent trails supply. Components with no edges need no
+construction. All claimed patterns achieve e+q. This also treats empty
+matrices and q=0. ∎
+
+Given a pattern, \emph{all} corresponding minimizers are obtained by
+choosing in each component a subset of H with prescribed selected
+degrees (half at ordinary vertices and half plus the specified sign at
+the root). These choices are independent. Thus the number is the sum
+over the stated patterns of the products of the numbers of these local
+factors. The theorem does not require a single prechosen Euler tour to
+enumerate them.
+
+\subsection{Restricted diagonal}\label{restricted-diagonal}
+
+\textbf{Theorem 2.} Permit flips at diagonal positions in S, keeping
+every originally equal off-diagonal pair editable. The unrestricted
+optimum e+q remains attainable if and only if q is even or S contains a
+vertex of an odd component. If S is empty there is a solution exactly
+for even q, and its optimum is then e+q.
+
+\textbf{Proof.} With even q, pair all odd components. With odd q, choose
+one eligible singleton and pair the rest. Conversely a pairing of an odd
+number of components must leave at least one singleton. For S empty and
+q odd, infeasibility at \emph{every} cost follows separately: the total
+sum of A minus its diagonal sum has parity e (equal pairs contribute
+even sums); for a symmetric matrix with that same diagonal it is even.
+Here e and q have the same parity. ∎
+
+If all originally equal off-diagonal entries are instead \emph{fixed},
+each odd component must itself contain an eligible diagonal. Two
+disjoint directed triangles with diagonal zero distinguish the two
+models: frozen diagonals are feasible at cost 8 using a cross-pair in
+the editable model, and infeasible with those cross-pairs fixed.
+
+\textbf{Theorem 3 (residual case).} Suppose q is odd and S misses every
+odd component. Choose any odd component, a root u in it, and an
+unrestricted minimizer B₀ constructed with u as its sole flipped
+diagonal and all remaining odd components paired. For any unordered
+ordinary edge or diagonal position f define its incremental cost δ(f) as
+its contribution to distance from A \emph{after} toggling it in B₀ minus
+its contribution before toggling. On disagreement edges δ=0. On equal
+ordinary pairs δ=+2 if untouched in B₀ and −2 if already flipped. The
+two diagonal increments at u and v∈S sum to zero.
+
+Consider all edge-simple ordinary trails from u to some v∈S, allowing
+revisited vertices. Prepend the half-edge at u and append the half-edge
+at v. Require the B₀ bits along this extended trail to alternate. The
+restricted optimum equals
+
+\begin{verbatim}
+e+q + min_T Σ_{f ordinary on T} δ(f).
+\end{verbatim}
+
+With no such trail the problem is infeasible. In the feasible residual
+case the gap is a positive even integer.
+
+\textbf{Proof.} Toggling such a trail exchanges a 0 with a 1 at every
+paired incidence, so preserves row sums. The endpoint flips restore the
+frozen diagonal at u and use just one permitted diagonal at v. All
+ordinary edges occur once, so the cost increments add, even at repeated
+vertices. For the reverse bound take any feasible B. Color the changed
+positions between B and B₀ according to their B₀ bit. At each vertex the
+two colors have the same number of incident changes, counting a
+half-edge once. Pair opposite colors there. Following the pairings
+partitions the changes into edge-disjoint alternating closed trails and
+alternating trails with two diagonal endpoints. In detail, each changed
+ordinary edge has two matched incidences and each changed diagonal has
+just one, so tracing from a diagonal ends at a distinct diagonal. The
+trail starting from u must end in S, since B and B₀ agree on all frozen
+diagonals except u. Toggling \emph{any single piece} preserves row sums
+and symmetry. Each piece therefore has nonnegative total incremental
+cost by unrestricted optimality of B₀. The u-trail alone costs at most
+the whole difference. This proves equality; positivity follows from
+Theorem 2 and evenness from the listed increments. ∎
+
+A directed triangle with an isolated fourth vertex v and all
+cross-entries zero illustrates both outcomes for S=\{v\}. If Aᵥᵥ=0, the
+zero row forces that diagonal to remain zero, hence infeasibility by
+parity. If Aᵥᵥ=1, delete its diagonal and insert a cross-pair to one
+triangle vertex, adjusting the alternating triangle internally. This
+costs 6, exactly two above the original minimum of 4. The trail formula
+allows negative individual costs; an ordinary shortest-path algorithm
+with unrestrained edge reuse is not justified.
+
+\subsection{A linear penalty with only three disagreement
+edges}\label{a-linear-penalty-with-only-three-disagreement-edges}
+
+\textbf{Theorem 4.} For every n≥5 there is an n-by-n input with a single
+directed disagreement triangle, and just one editable diagonal, for
+which the unrestricted minimum is 4 and the restricted minimum is 2n−2.
+In particular no additive bound depending only on the size of the
+disagreement graph's edge set can hold, even for feasible instances.
+
+\textbf{Construction.} Write n=m+5. Outside the directed triangle place
+vertices z,x₀,\ldots,xₘ. Give each xⱼ type cⱼ=j mod 2 and z type 0.
+Every edge from the triangle to an outside vertex has both bits equal to
+that vertex's type. For outside vertices of the same type set their
+common edge bit equal to their type, with the sole exception zx₀, whose
+bit is 1. Between vertices of opposite type orient a temporary arrow,
+and set their common edge bit to the type of its tail. Between xᵢ and
+xⱼ, i\textless j, orient forward if j=i+1 and backward otherwise.
+Between z and any odd-indexed vertex orient toward z. These arrows only
+specify bits; the two entries are equal. The diagonal at xₘ is cₘ and is
+the only editable diagonal. All other diagonals are zero. The agreeing
+pairs add equally to both margins, so the input is balanced.
+
+\textbf{Proof.} Choose the unrestricted solution B₀ with the only
+diagonal flip at a triangle vertex u, where its final bit is 1. Every
+changed ordinary pair outside H in a repair trail now costs +2. The
+explicit trail u,z,x₀,x₁,\ldots,xₘ has m+2 ordinary edges, starts with
+bit 0, alternates, and ends with the bit opposite to cₘ. This proves the
+upper bound.
+
+For the converse consider any admissible trail and discard its prefix up
+to its last visit to the triangle. Its first edge out arrives at an
+outside vertex with that vertex's type. Call an arrival \emph{secondary}
+if its incoming bit is opposite to the type. A same-type edge can
+produce a secondary arrival only at the exceptional edge zx₀. If
+opposite types are joined, a secondary arrival is possible only by
+traversing their arrow in its given direction, and it requires a
+secondary arrival at the preceding vertex: the traversed bit equals the
+tail type, and consecutive bits alternate. Thus to reach xₘ in its
+required secondary state one must have used zx₀ after leaving the
+triangle. Following the last such use that starts the final chain of
+secondary states, each step follows an arrow. Assign rank 0 to z and
+rank j to xⱼ. Each arrow increases rank by at most one. At least m more
+edges are needed from the rank-zero seed. Including the edge out of the
+triangle and the seed edge gives at least m+2 agreeing ordinary pairs.
+Theorem 3 gives the lower bound 4+2(m+2)=2n−2. This argument allows
+repeated vertices and alternative choices of the triangle's internal
+edges. ∎
+
+\subsection{Relation to graph optimization and limits of
+verification}\label{relation-to-graph-optimization-and-limits-of-verification}
+
+For a general edit cost, fixing the set of final diagonals leaves the
+ordinary edges as a simple f-factor with prescribed residual degrees.
+The sum over each unordered pair is an affine function of its final bit,
+giving a weighted f-factor objective plus a constant. This is a standard
+reduction. Alternating edges on Euler tours and alternating
+decompositions of differences of factors are classic techniques. The
+new-candidate statements here specialize them to the input matrix,
+identify equality and give a constrained-distance formula. In particular
+Theorem 3 is an application of alternating exchanges and does not claim
+a new fast matching algorithm. See
+\href{https://arxiv.org/abs/1304.6740}{Gabow and Sankowski} and
+\href{https://doi.org/10.1155/2015/201427}{On Evenly-Equitable, Balanced
+Edge-Colorings and Related Notions}. The literature comparison
+establishes neither priority nor exhaustive coverage of equivalent
+formulations.
+
+The \href{../lean/SymmetrizationLowerBound.lean}{previous Lean file}
+proves the lower bound by row blocks.
+\href{../lean/TourBalance.lean}{TourBalance.lean} proves the signed
+incidence formula for arbitrary alternating walks. For a closed walk its
+only defect is at the start, with value zero on even length and twice
+the initial sign on odd length. This covers the local compensation
+calculation. The pinned Mathlib SimpleGraph.Trails file lists Eulerian
+trail existence in the converse direction as a TODO. A graph-to-list
+Euler tour construction, the mapping from alternating selected edges to
+a symmetric matrix, and the restricted-distance theorems are proved
+above on paper, not yet fully formalized.
+\href{../experiments/experiments.py}{Experiments} test the restricted
+models using an independently enumerated feasible set. An open
+algorithmic question for this presentation is the fastest way to compute
+the residual trail using the structure of H and the agreeing pairs.
+
+The
+\href{https://github.com/lefttosolve2/open-math-agents/pull/150448/files}{open
+project PR 150448} proposes a disproof of the repository's counting
+statement at n=6 with the partition (2,2,2): its CanSection predicate
+assigns entire row parts to column sums. The original OEIS permits
+splitting a row's squares among sections; the three two-square rows
+admit incidence matrix J−I. This distinction matters when interpreting
+the PR.
+\href{https://github.com/lefttosolve2/open-math-agents/pull/85389/files}{PR
+85389} proposes reflexivity for the repository statement. Neither patch
+addresses optimization relative to a specified input matrix; neither was
+kernel-rechecked here.
+
+A particularly close antecedent for the \emph{local} construction is
+\href{https://arxiv.org/abs/2608.04122}{Pękała and Przybyło, On Strong
+Majority Edge Colourings with Few Colours}. Its Eulerian two-coloring
+observation includes the specified exceptional vertex for an odd number
+of edges. Thus that local lemma has a direct antecedent; the
+unrestricted matrix formula follows readily once combined with the
+component parity lower bound. The restricted equality classification and
+repair from a single illegal diagonal are the more appropriate focus for
+an originality assessment. \#\# Sharp repair cost for a single
+asymmetric triangle
+
+\textbf{Theorem.} For every n≥3 the maximum finite restricted distance
+among balanced binary n-by-n matrices with three disagreement edges and
+exactly one editable diagonal is 2n−2. The formula includes n=3
+(distance 4) and n=4 (distance 6). All distances count ordered entries.
+The editable diagonal can lie anywhere.
+
+\textbf{Independent derivation.} The disagreement graph has even degrees
+because outgoing and incoming disagreement arcs balance. Three edges
+force a directed triangle T. If the editable vertex v is in T the
+alternating triangle with a flipped diagonal costs four. Suppose v is
+outside. Parity of the total off-diagonal sum forces its diagonal flip
+in every symmetric solution. Every repair changes exactly one entry per
+triangle edge, and two entries per changed agreeing ordinary pair. Call
+the original bit on an agreeing edge its color.
+
+From a feasible repair extract a trail as follows. At each exterior
+vertex match all increases to decreases in its row, including the single
+changed diagonal as a half-edge. Start there, following paired
+incidences and crossing changed edges until reaching the triangle. In
+the graph of incidence pairings the start has degree one, other exterior
+incidences link in pairs, and there is no second free exterior end. Thus
+the tracing ends at T without using an edge twice. Reverse it. This
+gives an alternating trail starting at some w in T, ending at v with
+last color opposite to its original diagonal, and entirely exterior
+after its first edge. Conversely toggle such a trail and the terminal
+diagonal. All exterior row sums are restored, including at repeated
+intermediate visits. At w the first flip produces ±1. Among the three
+triangle edges select either the two incident to w, or only the opposite
+edge; set selected pairs to 1, others to 0. This compensates either sign
+at w and leaves the other two triangle row sums intact. The cost for L
+ordinary trail edges outside T is 4+2L. No signed shortest-path
+relaxation is needed.
+
+\textbf{Shortcut lemma (new).} Fix w and take a shortest such trail.
+Label each outside vertex x with c(x), the color of wx. Call an arrival
+primary if it has color c(x). After the first arrival every arrival must
+be secondary: a later primary arrival can be replaced by the direct edge
+from w, with the same arrival color and unchanged suffix. This direct
+edge cannot occur in the suffix since the trail stays outside T. Two
+secondary visits to the same vertex also admit a shortcut: remove the
+intervening segment, as the arrival colors coincide. It remains to
+exclude a first vertex z revisited in the secondary state. Let x be the
+second outside vertex. The edge zx has color opposite c(z) by
+alternation and opposite c(x) by secondary arrival, so c(x)=c(z). The
+secondary revisit to z is at least the fourth outside arrival: a return
+at the third would reuse zx. Replace the prefix up to that revisit by
+w,x,z. At z its final color is the required secondary color. Neither
+replacement edge occurs in the retained suffix: wx touches w, and zx was
+already used in the discarded prefix. This is strictly shorter, even if
+the revisit is terminal. All outside vertices are therefore distinct.
+Hence L≤n−3 and d≤2n−2. This proof does not assert that arbitrary
+colored alternating walks can be shortened without changing feasibility.
+
+\textbf{Sharpness.} For n≥5 Theorem 4 above has an explicit trail with
+n−3 exterior edges and proves it is shortest. At n=4 take a directed
+triangle and a fourth vertex with diagonal one and zero cross-edges.
+Move its diagonal unit onto one cross-pair and compensate at its
+triangle endpoint, at cost six. At n=3 there are no exterior vertices.
+
+\textbf{Adversarial checks.} A naive count of (vertex,color) states
+gives only twice the exterior vertex count. Deleting a segment between
+opposite-color visits need not preserve alternation. The prefix reversal
+above is exactly the extra step needed. Neither allowing a closed
+alternating detour nor toggling unrelated pairs lowers the bound in the
+sharpness example: the deficit trail is extracted from every feasible
+matrix. The proof covers paths that revisit the terminal before their
+final arrival. General f-factor exchange can extract a trail but does
+not by itself give the shortcut bound in this complete binary matrix
+model. This is an AI-assisted draft. The sharp worst-case theorem is a
+paper proof; no global matrix theorem is claimed as kernel-verified.
+
+\subsection{Exact algorithm for the single-triangle
+case}\label{exact-algorithm-for-the-single-triangle-case}
+
+With an exterior target, run breadth-first search on states (x,b), where
+b is the arrival bit. Initialize all states reached by a single edge
+from the triangle, at distance one. An arc to (y,1−b) exists precisely
+for distinct exterior vertices joined by an edge of color 1−b. The
+accepting state is the editable vertex with arrival bit opposite to its
+diagonal. If unreachable there is no feasible repair. Otherwise its
+distance L gives minimum edit distance 4+2L. Although this state graph
+allows walks, the shortcut proof above applies to a shortest \emph{walk}
+as well: fix the triangle start of the chosen walk, remove later primary
+arrivals and repeated secondary states, and reverse the seed edge to
+shortcut a secondary return to the first vertex. An immediate return
+along the same edge is impossible in an alternating walk. The prefix
+transformations remain valid walks, so strict shortening contradicts
+minimality before edge-simplicity is needed. The shortest witness is
+consequently a simple path and can actually be flipped. The algorithm
+scans O(n²) entries with O(n) auxiliary search storage besides the
+input. The cost-three triangle edges and the single diagonal flip
+account for the additive four. This argument concerns the one-triangle
+case; the signed residual formula with negative edge increments in the
+general case requires a separate analysis.
+
+The strong stability literature studies distances from near-realizations
+of prescribed degrees, including repairs by alternating paths. See
+\href{https://repository.essex.ac.uk/28462/}{Amanatidis and Kleer}. The
+complete graph and free initial triangle-edge sign are used in the sharp
+bound. RepairLayers.lean bounds the rounds of the secondary-state
+search; the matrix-to-search equivalence remains a paper result.
+
+For an independent factor oracle, factor\_check.py compares the exact
+search value against all ordinary graphs by residual degree at orders
+four through six, including infeasible instances. At n=6 the maximum
+finite cost is 10. The terminal is outside the triangle in this
+comparison. An inside terminal has cost four by construction.
+
+\end{document}
